@@ -1,6 +1,10 @@
 # NISHCHAY (निश्चय)
+
+[![Verify](https://github.com/CodeWithRJ006/nishchay_sih/actions/workflows/verify.yml/badge.svg)](https://github.com/CodeWithRJ006/nishchay_sih/actions/workflows/verify.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 ### Digital Verification & Certification Platform for India's Legal Metrology Regime
-**Smart India Hackathon 2026 — Problem Statement SIH26036**  
+**Smart India Hackathon 2026 — Problem Statement SIH26036 (Prototype Entry)**  
 *Department of Consumer Affairs, Government of India*
 
 > 🌐 **Live Application URL:** [https://nishchay-sih.onrender.com](https://nishchay-sih.onrender.com)  
@@ -23,7 +27,16 @@ Today, this process suffers from:
 - Inability for consumers or enforcement inspectors to instantly verify authenticity in the field.
 
 **NISHCHAY** implements an end-to-end, tamper-evident digital verification lifecycle that proves one statutory trust loop:
-$$\text{Register} \longrightarrow \text{Apply} \longrightarrow \text{Pay (Fee-Gate)} \longrightarrow \text{Schedule} \longrightarrow \text{Inspect (390px Field)} \longrightarrow \text{Certify} \longrightarrow \text{Public Verify (WebCrypto)} \longrightarrow \text{Right to Check}$$
+
+```mermaid
+flowchart LR
+    R[Register] --> A[Apply]
+    A --> P[Pay Fee-Gate]
+    P --> S[Schedule]
+    S --> I[Inspect 390px]
+    I --> C[Certify ECDSA P-256]
+    C --> V[Public WebCrypto Verify]
+```
 
 ---
 
@@ -212,3 +225,16 @@ npm run shots
 | **Administrator** | `admin@nishchay.example` | `demo123` | System oversight, fee reconciliation & audit log |
 
 *(Tip: You can also use the 1-click **Role Switcher** in the top navigation bar at any time!)*
+
+---
+
+## 9. Project Status, Limitations & License
+
+- **Works:** Full Express + React + SQLite (`better-sqlite3`) verification lifecycle, fee-gate refusal (`HTTP 409`), browser-side WebCrypto ECDSA P-256 seal check, `npm run verify` (encoding, ESLint, TypeScript, Vitest, Vite build), and smoke suite.
+- **Prototype Scope:** Built for SIH26036; uses synthetic data, a simulated fee e-receipt, and server-hosted public keys rather than an external government PKI root.
+- **Known Limitations:** `better-sqlite3` requires Node 22 (LTS) or native C++ build tools on Windows if prebuilt binaries are unavailable for newer Node versions.
+- **License:** [MIT](LICENSE)
+
+---
+
+*Built with AI coding assistance (Google Antigravity); design and verification by me.*
